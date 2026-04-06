@@ -1,0 +1,40 @@
+inventory = {}
+
+def add_item():
+    name = input("Enter item name: ")
+    qty = int(input("Enter quantity: "))
+    price = float(input("Enter price: "))
+    inventory[name] = {"qty": qty, "price": price}
+    print("Item added")
+
+def update_item():
+    name = input("Enter item name to update: ")
+    if name in inventory:
+        inventory[name]["qty"] = int(input("Enter new quantity: "))
+        inventory[name]["price"] = float(input("Enter new price: "))
+        print("Item updated")
+    else:
+        print("Item not found")
+
+def display_items():
+    if not inventory:
+        print("Inventory is empty")
+    else:
+        print("\nName\tQty\tPrice")
+        for name in inventory:
+            print(name, "\t", inventory[name]["qty"], "\t", inventory[name]["price"])
+
+while True:
+    print("\n1.Add  2.Update  3.Display  4.Exit")
+    ch = input("Enter choice: ")
+
+    if ch == "1":
+        add_item()
+    elif ch == "2":
+        update_item()
+    elif ch == "3":
+        display_items()
+    elif ch == "4":
+        break
+    else:
+        print("Invalid choice")
